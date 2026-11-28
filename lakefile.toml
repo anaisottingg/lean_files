@@ -1,0 +1,10 @@
+name = "lean_files"
+version = "0.1.0"
+defaultTargets = ["lean_files"]
+
+[[lean_lib]]
+name = "LeanFiles"
+
+[[lean_exe]]
+name = "lean_files"
+root = "Main"

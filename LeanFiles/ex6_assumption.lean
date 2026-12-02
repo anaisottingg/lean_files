@@ -1,6 +1,6 @@
 import Lean
 
-open Lean Lean.Expr Lean.Meta
+open Lean Lean.Expr Lean.Meta Lean.Elab.Tactic
 
 def myAssumption (mvarId : MVarId) : MetaM Bool := do
   -- Check that mvarId is not already assigned.
@@ -22,3 +22,14 @@ def myAssumption (mvarId : MVarId) : MetaM Bool := do
         return true
     -- If we have not found any suitable local hypothesis, return false.
     return false
+
+elab "my_assumption" : tactic => do
+  let goal ← getMainGoal
+  if ← myAssumption goal then
+    replaceMainGoal []   -- goal is closed
+  else
+    throwError "my_assumption failed"
+
+-- It finds `h : p` and closes the goal `p`
+example (p q : Prop) (hp : p) (hq : q) : p := by
+  my_assumption

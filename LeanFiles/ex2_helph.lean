@@ -2,13 +2,6 @@ import Lean
 open Lean Elab Command
 
 syntax (name := default_h) "#help" str : command
-syntax (name := shortcut_h) "#h" str : command
-
-@[macro shortcut_h]
-def helpMacro : Macro := λ stx =>
-  match stx with
-  | `(#h $x:str) => `(#help $x)
-  | _ => Macro.throwUnsupported
 
 @[command_elab default_h]
 def helpElab : CommandElab := λ stx =>
@@ -18,4 +11,19 @@ def helpElab : CommandElab := λ stx =>
 
 -- info: Displays proof in a Fitch table
 #help "#explode"
+
+
+
+
+
+/-
+syntax (name := shortcut_h) "#h" str : command
+
+@[macro shortcut_h]
+def helpMacro : Macro := λ stx =>
+  match stx with
+  | `(#h $x:str) => `(#help $x)
+  | _ => Macro.throwUnsupported
+
 #h "#explode"
+-/

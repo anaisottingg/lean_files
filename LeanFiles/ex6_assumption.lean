@@ -31,5 +31,5 @@ elab "my_assumption" : tactic => do
     throwError "my_assumption failed"
 
 -- It finds `h : p` and closes the goal `p`
-example (p q : Prop) (hp : p) (hq : q) : p := by
+example (p q : Prop) (hp : p) (_hq : q) : p := by
   my_assumption
